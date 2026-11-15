@@ -1,0 +1,20 @@
+#levelBox{
+    display: flex;
+}
+.buttonBox button {
+    display: flex;
+    flex-direction: column;
+    list-style-type: none;
+    width: 5vw;
+    aspect-ratio: 4/3;
+    margin: 3vh;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
