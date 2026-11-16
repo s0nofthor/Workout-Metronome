@@ -5,17 +5,24 @@
     display: flex;
     flex-direction: column;
     list-style-type: none;
-}
-.level{
-    width: 10vw;
-    aspect-ratio: 4/3;
-    margin: 3vh;
-}
-p {
-    display: none;
-}
-.modal, .selectedModal{
-    position: absolute;
-    top: 0;
-    left: 0;
+    .selectBox{
+        position: relative;
+        .level{
+            width: 5vw;
+            aspect-ratio: 4/3;
+            margin: 2vh;
+        }
+        p {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 7vw;
+            z-index: 1;
+            width: 10vw;
+            padding: 1vw;
+            border: solid;
+            border-radius: 2vw;
+            background-color: antiquewhite;
+        }
+    }
 }

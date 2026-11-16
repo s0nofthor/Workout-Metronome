@@ -11,7 +11,8 @@ function revertDisplay(left) {
 }
 
 function reportSelection(clicked) {
-    let holder = clicked.parentElement;
+    let selectBox = clicked.parentElement;
+    let holder = selectBox.parentElement;
     let type = holder.previousElementSibling;
     let selection = `${type.innerText} ${clicked.innerText}`
     console.log(selection);
