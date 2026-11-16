@@ -1,14 +1,18 @@
 let button = document.querySelectorAll('button');
 
-button.forEach(btn => {
-    if (btn.className == 'level') {
-        btn.addEventListener('mouseenter', e => {
-            let modal = e.target.nextElementSibling;
-            modal.style.display = 'block';
-        })
-        btn.addEventListener('mouseleave', e => {
-            let modal = e.target.nextElementSibling;
-            modal.style.display = 'none';
-        })
-    }
-})
+
+function changeDisplay(hovered) {
+    let modal = hovered.nextElementSibling;
+    modal.style.display = 'block';
+}
+function revertDisplay(left) {
+    let modal = left.nextElementSibling;
+    modal.style.display = "none";
+}
+
+function reportSelection(clicked) {
+    let holder = clicked.parentElement;
+    let type = holder.previousElementSibling;
+    let selection = `${type.innerText} ${clicked.innerText}`
+    console.log(selection);
+}
