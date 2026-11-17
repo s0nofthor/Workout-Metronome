@@ -25,6 +25,19 @@ const squat = ['Deep Squats', 'Narrow Stance Squats', 'Bodyweight Squats', 'Bulg
                {superset: [{excercise: push[7], tempo: '2010', reps: '4 each arm'}, {excercise: push[3], tempo: '2010', reps: '6'}], sets: '5', rest: '120sec'}, 
                {superset: [{excercise: push[5], tempo: '2010', reps: '5'}, {excercise: push[6], tempo: '2010', reps: '5'}], sets: '4', rest: '180sec'}];
     //Pull
+    const LevelOnePull = [{superset: [{excercise: pull[0], tempo: '2010', reps: '15'}, 
+                                      {excercise: pull[1], tempo: '60000', reps: '1'}], sets: '3', rest: '180sec'}];
+    const LevelTwoPull = [{superset: [{excercise: pull[2], tempo: '2010', reps: '12'}, 
+                                      {excercise: pull[3], tempo: '2010', reps: '12'}], sets: '3', rest: '180sec'}];
+    const LevelThreePull = [{excercise: pull[4], tempo: '2010', reps: '6', sets: '3', rest: '180sec'}, 
+                {superset: [{excercise: pull[2], tempo: '2010', reps: '12'}, 
+                            {excercise: pull[3], tempo: '2010', reps: '12'}], sets: '4', rest: '180sec'}];
+    const LevelFourPull = [{excercise: pull[5], tempo: '10000', reps: '1', sets: '5', rest: '60sec'}, 
+                           {excercise: pull[4], tempo: '2010', reps: '6', sets: '3', rest: '180sec'}, 
+               {superset: [{excercise: pull[2], tempo: '2010', reps: '8'}, {excercise: pull[1], tempo: '30000', reps: '1'}, {excercise: pull[3], tempo: '2010', reps: '5'}], sets: '3', rest: '180sec'}];
+    const LevelFivePull = [{excercise: pull[6], tempo: '2010', reps: '3', sets: '3', rest: '180sec'}, 
+                           {excercise: pull[4], tempo: '2010', reps: '10', sets: '3', rest: '180sec'}, 
+               {superset: [{excercise: pull[2], tempo: '2010', reps: '8'}, {excercise: pull[3], tempo: '2010', reps: '5'}, {excercise: pull[1], tempo: '30000', reps: '1'}], sets: '3', rest: '180sec'}];
     //Squat
 function changeDisplay(hovered) {
     let modal = hovered.nextElementSibling;
