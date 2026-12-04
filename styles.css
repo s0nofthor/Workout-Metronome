@@ -1,22 +1,44 @@
 body {
     display: flex;
 }
-#levelBox{
+.dropDown {
+    position: relative;
+    display: inline-block;
+}
+#rotoChoices {
+    display: none;
+    position: absolute;
+    width: min-content;
+}
+#progressionLevels {
+    display: none;
+}
+#levelBox {
     display: flex;
 }
 button {
     height: max-content;
 }
-.buttonBox{
+.buttonBox {
     display: flex;
     flex-direction: column;
     list-style-type: none;
-    .selectBox{
+    .selectBox {
         position: relative;
-        .level{
+        .level {
             width: 5vw;
             aspect-ratio: 4/3;
             margin: 2vh;
+            border-color: buttonborder;
+            color: black;
+            border-style: outset;
+        }
+        .selectedLevel {
+            width: 5.5vw;
+            aspect-ratio: 4/3;
+            margin: 2vh;
+            background-color: green;
+            color: whitesmoke;
         }
         p {
             display: none;
@@ -31,4 +53,27 @@ button {
             background-color: antiquewhite;
         }
     }
+}
+#startWorkout {
+    display: none;
+}
+#workout {
+    display: flex;
+    flex-wrap: wrap balance;
+    flex-line-count: 3;
+    justify-content: space-evenly;
+}
+.exerciseBox {
+    display: flex;
+    flex-wrap: wrap balance;
+    flex-line-count: 3;
+    justify-content: space-evenly;
+    border: solid;
+}
+.exerciseBox:focus {
+    background-color: green;
+}
+.subBox{
+    display: flex;
+    justify-content: space-evenly;
 }
