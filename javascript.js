@@ -9,7 +9,10 @@ let pushDay = [];
 let pullDay = [];
 let squatDay = [];
 let workoutBox = document.getElementById('workout');
+let exercises;
 let focusedExercise;
+const downFrequency = 370;
+const upFrequency = 493.9;
 
 //Exercises
 const push = ['Negative Push-Ups', 
@@ -485,6 +488,7 @@ const squat = ['Deep Squats',
             let exerciseBox = document.createElement('div');
                 exerciseBox.className = "exerciseBox";
                 exerciseBox.tabIndex = tabindex;
+                exerciseBox.setAttribute('onfocus', "metronome()");
             let exercise = document.createElement('p');
             let tempoNReps = document.createElement('div');
                 tempoNReps.className = "subBox";
@@ -572,75 +576,84 @@ const squat = ['Deep Squats',
         progressionLevels.style.display = 'block';
     }
     
-    function startWorkout() {
-        workoutBox.firstElementChild.focus();
-        metronome();
-    }
-
-        const downFrequency = 220;
-        const upFrequency = 440;
-
-        let audioContext = new AudioContext();
-
-        function downbeat() {
-            let downOscillator = audioContext.createOscillator();
-            downOscillator.frequency.value = downFrequency;
-
-            downOscillator.connect(audioContext.destination);
-            downOscillator.start();
-            downOscillator.stop(audioContext.currentTime + 0.8);
+    //Set up a timer to keep the tempo on pace
+    function Timer(callback, timeInterval, errorCallback) {
+        this.timeInterval = timeInterval;
+        //Start timer
+        this.start = () => {
+            //Set expected time
+            this.expected = Date.now() + this.timeInterval;
+            this.timeout = setTimeout(this.round, this.timeInterval);
+            console.log('Started!');
         }
-        function upbeat() {
-            let upOscillator = audioContext.createOscillator();
-            upOscillator.frequency.value = upFrequency;
-            
-            upOscillator.connect(audioContext.destination);
-            upOscillator.start();
-            upOscillator.stop(audioContext.currentTime + 0.8);
+        //Stop timer
+        this.stop = () => {
+            clearTimeout(this.timeout);
+            console.log('Stopped!');
         }
-
-    function metronome() {
-        if (document.activeElement.className = "exerciseBox") {
-            let currentTempo = document.activeElement.querySelector(".tempo").innerText;
-            let dissectedTempo = currentTempo.split('');
-            let upbeatRhythmStart = eval(dissectedTempo[0]) + eval(dissectedTempo[2]);
-            upbeatRhythm = upbeatRhythmStart * 1000;
-            console.log(upbeatRhythm);
-
-            function Timer(callback, timeInterval, errorCallback) {
-                this.timeInterval = timeInterval;
-                //Start timer
-                this.start = () => {
-                    //Set expected time
-                    this.expected = Date.now() + this.timeInterval;
-                    this.timeout = setTimeout(this.round, this.timeInterval);
-                    console.log('Started!');
-                }
-                //Srop timer
-                this.stop = () => {
-                    clearTimeout(this.timeout);
-                    console.log('Stopped!');
-                }
-                //Run callback and adjust time interval
-                this.round = () => {
-                    let drift = Date.now() - this.expected;
-                    //Check if drift is greater than time interval and run error callback if true
-                    if (drift > this.timeInterval) {
-                        if (errorCallback) {
-                            errorCallback();
-                        }
-                    }
-
-                    callback();
-                    this.expected += this.timeInterval;
-                    console.log(drift);
-                    console.log(timeInterval - drift);
-                    this.timeout = setTimeout(this.round, this.timeInterval - drift);
+        //Run callback and adjust time interval
+        this.round = () => {
+            let drift = Date.now() - this.expected;
+            //Check if drift is greater than time interval and run error callback if true
+            if (drift > this.timeInterval) {
+                if (errorCallback) {
+                    errorCallback();
                 }
             }
-            const lowering = new Timer(() => {downbeat()}, 1000);
-            const uppering = new Timer(() => {upbeat()}, upbeatRhythm);
-            lowering.start();
-            uppering.start();
+
+            callback();
+            this.expected += this.timeInterval;
+            console.log(drift);
+            console.log(timeInterval - drift);
+            this.timeout = setTimeout(this.round, this.timeInterval - drift);
         }
     }
+
+    let audioContext = new AudioContext();
+
+    function downbeat() {
+        let downOscillator = audioContext.createOscillator();
+        downOscillator.frequency.value = downFrequency;
+
+        downOscillator.connect(audioContext.destination);
+        downOscillator.start();
+        downOscillator.stop(audioContext.currentTime + 0.8);
+    }
+    function upbeat() {
+        let upOscillator = audioContext.createOscillator();
+        upOscillator.frequency.value = upFrequency;
+            
+        upOscillator.connect(audioContext.destination);
+        upOscillator.start();
+        upOscillator.stop(audioContext.currentTime + 0.8);
+    }
+    
+    function startWorkout() {
+        workoutBox.firstElementChild.focus();
+    }
+
+    function metronome() {
+        if (document.activeElement.className == "exerciseBox") {
+        //Declare focused element as a variable
+        let focused = document.activeElement;
+        console.log(focused);
+        //Extract tempo information for pace-setting
+        let currentTempo = document.activeElement.querySelector(".tempo").innerText;
+        let dissectedTempo = currentTempo.split('');
+        let upbeatRhythmStart = eval(dissectedTempo[0]) + eval(dissectedTempo[2]);
+        upbeatRhythm = upbeatRhythmStart * 1000;
+        //Set pace of tempo
+        const lowering = new Timer(() => {downbeat()}, 1000);
+        const uppering = new Timer(() => {upbeat()}, upbeatRhythm);
+        //Start timer
+        lowering.start();
+        uppering.start();
+        //Stop timer when element loses focus
+        focused.addEventListener('focusout', () => {
+            lowering.stop();
+            uppering.stop();
+        })
+    }
+    }
+    
+    
