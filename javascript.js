@@ -2,7 +2,6 @@
 let button = document.querySelectorAll('button');
 let orderButton = document.getElementById('orderButton');
 let progressionLevels = document.getElementById('progressionLevels');
-let pushLevels = document.getElementById('push');
 let buildButton = document.getElementById('build');
 let workout = [];
 let pushDay = [];
@@ -373,10 +372,12 @@ const squat = ['Deep Squats',
         }
     //Level Selection
         function reportSelection(clicked) {
+            //Log clicked element for storage
                 let selected = clicked.id;
                 let toAdd = eval(clicked.id).slice();
             if (clicked.className == "level") {
                 if (selected.includes("Push")) {
+                    
                     if (orderButton.innerText == "One a day" && (pullDay[0] || squatDay[0])) {
                         document.querySelector('.selectedLevel').className = 'level';
                         if (pullDay[0]) {
@@ -562,10 +563,12 @@ const squat = ['Deep Squats',
         }
         chosen = document.querySelectorAll('.selectedLevel');
         chosen.forEach(e => e.classList.replace('selectedLevel', 'level'));
+        progressionLevels.style.display = 'none';
     }
     function oneADay() {
         orderButton.innerText = "One a day";
         progressionLevels.style.display = 'block';
+
     }
     function stack() {
         orderButton.innerText = "Stack";
