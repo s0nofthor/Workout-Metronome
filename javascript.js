@@ -12,6 +12,7 @@ let exercises;
 let focusedExercise;
 const downFrequency = 370;
 const upFrequency = 493.9;
+let currentTempo;
 
 //Exercises
 const push = ['Negative Push-Ups', 
@@ -344,7 +345,7 @@ const squat = ['Deep Squats',
     //Dropdown window
         //Show different ways to integrate routines
         function dropIt() {
-            document.getElementById('rotoChoices').style.display = 'block';
+            document.getElementById('choiceBox').style.display = 'block';
         }
         //Close dropdown window if any other part of window is clicked
         window.onclick = function(e) {
@@ -492,12 +493,12 @@ const squat = ['Deep Squats',
                 exerciseBox.setAttribute('onfocus', "metronome()");
             let exercise = document.createElement('p');
             let tempoNReps = document.createElement('div');
-                tempoNReps.className = "subBox";
+                tempoNReps.className = "highSubBox";
                 let tempo = document.createElement('p');
                     tempo.className = "tempo";
                 let reps = document.createElement('p');
             let setsNRest = document.createElement('div');
-                setsNRest.className = "subBox";
+                setsNRest.className = "lowSubBox";
                 let sets = document.createElement('p');
                 let rest = document.createElement('p');
             if (exerciseList[0] == null) {
@@ -507,10 +508,12 @@ const squat = ['Deep Squats',
                     let superTempoList = superset.map(item => item.tempo);
                     let superRepList = superset.map(item => item.reps);
                     let superBox = document.createElement('div');
+                        superBox.className = "superBox";
                     let superExercise = document.createElement('p');
                     let superTempoNReps = document.createElement('div');
-                        superTempoNReps.className = "subBox";
+                        superTempoNReps.className = "highSubBox";
                         let superTempo = document.createElement('p');
+                            superTempo.className = "tempo";
                         let superReps = document.createElement('p');
                     exerciseBox.appendChild(superBox);
                         superBox.appendChild(superExercise);
@@ -567,7 +570,7 @@ const squat = ['Deep Squats',
     }
     function oneADay() {
         orderButton.innerText = "One a day";
-        progressionLevels.style.display = 'block';
+        progressionLevels.style.display = 'flex';
 
     }
     function stack() {
@@ -632,6 +635,8 @@ const squat = ['Deep Squats',
     }
     
     function startWorkout() {
+        workoutBox.style.display = 'flex';
+        document.getElementById('startWorkout').style.display = 'none';
         workoutBox.firstElementChild.focus();
     }
 
@@ -639,9 +644,16 @@ const squat = ['Deep Squats',
         if (document.activeElement.className == "exerciseBox") {
         //Declare focused element as a variable
         let focused = document.activeElement;
-        console.log(focused);
+        //Center current exercise in screen
+        focused.scrollIntoView();
         //Extract tempo information for pace-setting
-        let currentTempo = document.activeElement.querySelector(".tempo").innerText;
+        if (focused.querySelector('.superBox')) {
+            let topSuperBox = focused.getElementsByTagName('div')[0];
+            currentTempo = topSuperBox.querySelector('.tempo').innerText;
+            console.log(currentTempo);
+        } else {
+            currentTempo = document.activeElement.querySelector(".tempo").innerText;
+        }
         let dissectedTempo = currentTempo.split('');
         let upbeatRhythmStart = eval(dissectedTempo[0]) + eval(dissectedTempo[2]);
         upbeatRhythm = upbeatRhythmStart * 1000;

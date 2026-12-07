@@ -18,19 +18,20 @@
                     onclick = "dropIt()">
                     What Kind of Rotation?
             </button>
-            <div id = 'rotoChoices' 
+            <div id = 'choiceBox' 
                  class = 'dropdownContent'>
-                <button onclick = "oneADay()">
+                <button class = 'rotoChoices' onclick = "oneADay()">
                     One a day
                 </button>
-                <button onclick = "stack()">
+                <button class = 'rotoChoices' onclick = "stack()">
                     Stack
                 </button>
-                <button onclick = 'alternating()'>
+                <button class = 'rotoChoices' onclick = 'alternating()'>
                     Alternating
                 </button>
             </div>
         </div>
+    </div>
     <div id = 'progressionLevels'>
         <h1>
             Pick Your Progression Level
@@ -260,12 +261,12 @@
             <button onclick = "buildWorkout()">
                     Build Workout
             </button>
-            <button id = 'startWorkout'
-                    onclick = 'startWorkout()'>
-                    Start Workout
-            </button>
         </div>
     </div>
+    <button id = 'startWorkout'
+            onclick = 'startWorkout()'>
+            Start Workout
+    </button>
     <div id = 'workout'>
     </div>
 <script src = 'javascript.js'></script>
