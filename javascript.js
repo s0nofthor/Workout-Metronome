@@ -10,8 +10,9 @@ let squatDay = [];
 let workoutBox = document.getElementById('workout');
 let exercises;
 let focusedExercise;
-const downFrequency = 370;
-const upFrequency = 493.9;
+const downFrequency = 201;
+const oneUpFrequency = 329;
+const twoUpFrequency = 392;
 let currentTempo;
 
 //Exercises
@@ -623,15 +624,20 @@ const squat = ['Deep Squats',
 
         downOscillator.connect(audioContext.destination);
         downOscillator.start();
-        downOscillator.stop(audioContext.currentTime + 0.8);
+        downOscillator.stop(audioContext.currentTime + 0.2);
     }
     function upbeat() {
-        let upOscillator = audioContext.createOscillator();
-        upOscillator.frequency.value = upFrequency;
+        let oneUpOscillator = audioContext.createOscillator();
+        let twoUpOscillator = audioContext.createOscillator();
+        oneUpOscillator.frequency.value = oneUpFrequency;
+        twoUpOscillator.frequency.value = twoUpFrequency;
             
-        upOscillator.connect(audioContext.destination);
-        upOscillator.start();
-        upOscillator.stop(audioContext.currentTime + 0.8);
+        oneUpOscillator.connect(audioContext.destination);
+        twoUpOscillator.connect(audioContext.destination);
+        oneUpOscillator.start();
+        twoUpOscillator.start();
+        oneUpOscillator.stop(audioContext.currentTime + 0.2);
+        twoUpOscillator.stop(audioContext.currentTime + 0.2);
     }
     
     function startWorkout() {
@@ -658,8 +664,8 @@ const squat = ['Deep Squats',
         let upbeatRhythmStart = eval(dissectedTempo[0]) + eval(dissectedTempo[2]);
         upbeatRhythm = upbeatRhythmStart * 1000;
         //Set pace of tempo
-        const lowering = new Timer(() => {downbeat()}, 1000);
         const uppering = new Timer(() => {upbeat()}, upbeatRhythm);
+        const lowering = new Timer(() => {downbeat()}, 1000);
         //Start timer
         lowering.start();
         uppering.start();
