@@ -7,12 +7,13 @@ let workout = [];
 let pushDay = [];
 let pullDay = [];
 let squatDay = [];
+let selected;
 let workoutBox = document.getElementById('workout');
 let exercises;
 let focusedExercise;
-const downFrequency = 201;
-const oneUpFrequency = 329;
-const twoUpFrequency = 392;
+const downFrequency = 432;
+const oneUpFrequency = 544.29;
+const twoUpFrequency = 647.27;
 let currentTempo;
 
 //Exercises
@@ -154,10 +155,6 @@ const squat = ['Deep Squats',
                                  reps: '5'}], 
                                     sets: '4', 
                                     rest: '180sec'}];
-
-
-
-
     //Pull
     const levelOnePull = ['type: pull', 
                     {superset: [{exercise: pull[0], 
@@ -239,10 +236,6 @@ const squat = ['Deep Squats',
                                  reps: '1'}], 
                                     sets: '3', 
                                     rest: '180sec'}];
-
-
-
-
     //Squat
     const levelOneSquat = ['type: squat', 
                                 {exercise: squat[0], 
@@ -364,18 +357,28 @@ const squat = ['Deep Squats',
     //Modal Display
         //Show modal on hover
         function changeDisplay(hovered) {
-            let modal = hovered.nextElementSibling;
-            modal.style.display = 'block';
+            if (hovered.className != 'modal') {
+                let modal = hovered.nextElementSibling;
+                modal.style.display = 'block';
+            } else {
+                let modal = hovered;
+                modal.style.display = 'block';
+            }
         }
         //Hide modal when not hovered
         function revertDisplay(left) {
-            let modal = left.nextElementSibling;
-            modal.style.display = "none";
+            if (left.className != 'modal') {
+                let modal = left.nextElementSibling;
+                modal.style.display = "none";
+            } else {
+                let modal = left;
+                modal.style.display = 'none';
+            }
         }
     //Level Selection
         function reportSelection(clicked) {
             //Log clicked element for storage
-                let selected = clicked.id;
+                selected = clicked.id;
                 let toAdd = eval(clicked.id).slice();
             if (clicked.className == "level") {
                 if (selected.includes("Push")) {
@@ -454,6 +457,14 @@ const squat = ['Deep Squats',
         }
         if (orderButton.innerText == "Stack") {
             workout = pushDay.concat(pullDay, squatDay);
+        } else if (orderButton.innerText == "One a day") {
+            if (selected.includes("Push")) {
+                workout = pushDay;
+            } else if (selected.includes("Pull")) {
+                workout = pullDay;
+            } else if (selected.includes("Squat")) {
+                workout = squatDay;
+            }
         } else if (orderButton.innerText == "Alternating") {
             while (pushDay[0] || pullDay[0] || squatDay[0]) {
                 if (pushDay[0]) {
@@ -570,17 +581,73 @@ const squat = ['Deep Squats',
         progressionLevels.style.display = 'none';
     }
     function oneADay() {
-        orderButton.innerText = "One a day";
         progressionLevels.style.display = 'flex';
-
+        document.getElementById('orderPrompt').style.display = 'none';
+        if (document.getElementById('onStartChoiceBox')) {
+            document.getElementById('onStartChoiceBox').id = 'choiceBox';
+            document.getElementById('onStartOrganizeBox').id = 'organizeBox';
+        }
+        if (document.getElementsByClassName('onStartDropdownContent')) {
+            let dropdown = document.getElementById('choiceBox');
+            dropdown.classList.remove('onStartDropdownContent');
+            dropdown.classList.add('dropdownContent');
+        }
+        orderButton.innerText = "One a day";
+        orderButton.style.display = 'block';
+        pushDay = [];
+        pullDay = [];
+        squatDay = [];
+        let highlighted = document.getElementsByClassName('selectedLevel');
+        for (let highlighted of button) {
+            highlighted.classList.remove('selectedLevel');
+            highlighted.classList.add('level');
+        }
     }
     function stack() {
+        progressionLevels.style.display = 'flex';
+        document.getElementById('orderPrompt').style.display = 'none';
+        if (document.getElementById('onStartChoiceBox')) {
+            document.getElementById('onStartChoiceBox').id = 'choiceBox';
+            document.getElementById('onStartOrganizeBox').id = 'organizeBox';
+        }
+        if (document.getElementsByClassName('onStartDropdownContent')) {
+            let dropdown = document.getElementById('choiceBox');
+            dropdown.classList.remove('onStartDropdownContent');
+            dropdown.classList.add('dropdownContent');
+        }
         orderButton.innerText = "Stack";
-        progressionLevels.style.display = 'block';
+        orderButton.style.display = 'block';
+        pushDay = [];
+        pullDay = [];
+        squatDay = [];
+        let highlighted = document.getElementsByClassName('selectedLevel');
+        for (let highlighted of button) {
+            highlighted.classList.remove('selectedLevel');
+            highlighted.classList.add('level');
+        }
     }
     function alternating() {
+        progressionLevels.style.display = 'flex';
+        document.getElementById('orderPrompt').style.display = 'none';
+        if (document.getElementById('onStartChoiceBox')) {
+            document.getElementById('onStartChoiceBox').id = 'choiceBox';
+            document.getElementById('onStartOrganizeBox').id = 'organizeBox';
+        }
+        if (document.getElementsByClassName('onStartDropdownContent')) {
+            let dropdown = document.getElementById('choiceBox');
+            dropdown.classList.remove('onStartDropdownContent');
+            dropdown.classList.add('dropdownContent');
+        }
         orderButton.innerText = "Alternating";
-        progressionLevels.style.display = 'block';
+        orderButton.style.display = 'block';
+        pushDay = [];
+        pullDay = [];
+        squatDay = [];
+        let highlighted = document.getElementsByClassName('selectedLevel');
+        for (let highlighted of button) {
+            highlighted.classList.remove('selectedLevel');
+            highlighted.classList.add('level');
+        }
     }
     
     //Set up a timer to keep the tempo on pace

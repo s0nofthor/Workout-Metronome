@@ -11,24 +11,57 @@
           href = 'styles.css'>
 </head>
 <body>
-    <div id = 'organizeBox'>
+    <p id = 'errorMessage'>You've got to pick <i>some</i>thing</p>
+    <div id = 'onStartOrganizeBox'>
+        <div id = 'orderPrompt'>
+            What Kind of Rotation?
+        </div>
         <div class = 'dropDown'>
             <button class = 'dropBtn' 
                     id = 'orderButton' 
                     onclick = "dropIt()">
-                    What Kind of Rotation?
             </button>
-            <div id = 'choiceBox' 
-                 class = 'dropdownContent'>
-                <button class = 'rotoChoices' onclick = "oneADay()">
-                    One a day
-                </button>
-                <button class = 'rotoChoices' onclick = "stack()">
-                    Stack
-                </button>
-                <button class = 'rotoChoices' onclick = 'alternating()'>
-                    Alternating
-                </button>
+            <div id = 'onStartChoiceBox' 
+                 class = 'onStartDropdownContent'>
+                <div class = 'rotoBox'>
+                     <button class = 'rotoChoices'
+                            onmouseenter= "changeDisplay(this)" 
+                            onmouseleave = "revertDisplay(this)" 
+                            onclick = "oneADay()">
+                        One a day
+                    </button>
+                    <p class = 'modal'
+                       onmouseenter= "changeDisplay(this)" 
+                       onmouseleave = "revertDisplay(this)" >
+                        For when you want to focus on only one muscle group per session (best for six sessions a week)
+                    </p>
+                </div>
+                <div class = 'rotoBox'>
+                    <button class = 'rotoChoices' 
+                            onmouseenter= "changeDisplay(this)" 
+                            onmouseleave = "revertDisplay(this)" 
+                            onclick = "stack()">
+                        Stack
+                    </button>
+                    <p class = 'modal'
+                       onmouseenter= "changeDisplay(this)" 
+                       onmouseleave = "revertDisplay(this)" >
+                        For when you want to work every muscle group each session one group at a time (best for three longer sessions a week)
+                    </p>
+                </div>
+                <div class = 'rotoBox'>
+                    <button class = 'rotoChoices' 
+                            onmouseenter= "changeDisplay(this)" 
+                            onmouseleave = "revertDisplay(this)" 
+                            onclick = 'alternating()'>
+                        Alternating
+                    </button>
+                    <p class = 'modal'
+                       onmouseenter= "changeDisplay(this)" 
+                       onmouseleave = "revertDisplay(this)" >
+                        For when you want to work every muscle group each session alternating groups (best for three shorter sessions a week)
+                    </p>
+                </div>
             </div>
         </div>
     </div>
